@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aula.sexualidade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        :root {
+            --primary-purple: #6d28d9;
+            --primary-pink: #db2777;
+            --dark-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(109, 40, 217, 0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(219, 39, 119, 0.4) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(76, 29, 149, 0.3) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(219, 39, 119, 0.3) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(109, 40, 217, 0.4) 0px, transparent 50%);
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        .vibrant-header {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(20px);
+            padding: 70px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .vibrant-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #db2777, #6d28d9, transparent);
+        }
+
+        .logo-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            padding: 18px 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .header-main-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            line-height: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .header-subtitle {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f472b6; 
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        .header-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #6d28d9, #db2777);
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(219, 39, 119, 0.4);
+        }
+
+        .section-block {
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 70px 50px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            scroll-mt: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .block-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff 20%, #f472b6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .video-thumbnail-container {
+            position: relative;
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(219, 39, 119, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumbnail-container:hover {
+            transform: scale(1.01);
+        }
+
+        .video-thumbnail-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .video-thumbnail-container:hover .play-overlay {
+            background: rgba(109, 40, 217, 0.4);
+        }
+
+        .play-button-icon {
+            font-size: 5rem;
+            color: #fff;
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.5));
+            transition: all 0.3s ease;
+        }
+
+        .video-thumbnail-container:hover .play-button-icon {
+            transform: scale(1.1);
+            color: #f472b6;
+        }
+
+        .mindmap-container, .infographic-box {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 30px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .mindmap-container img, .infographic-box img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-vibrant {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #6d28d9, #db2777);
+            color: #fff;
+            padding: 22px 50px;
+            border-radius: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 30px rgba(219, 39, 119, 0.3);
+            border: none;
+            text-decoration: none;
+        }
+
+        .icon-box {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            margin: 0 auto 30px;
+            font-size: 2.5rem;
+            color: #fff;
+            background: linear-gradient(135deg, #6d28d9, #db2777);
+            box-shadow: 0 15px 35px rgba(109, 40, 217, 0.3);
+            position: relative;
+        }
+
+        .intro-text {
+            color: #cbd5e1;
+            font-size: 1.4rem;
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        .references-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .references-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            background: #db2777;
+            border-radius: 50%;
+        }
+
+        .references-list a {
+            color: #f472b6;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .references-list a:hover {
+            text-decoration: underline;
+        }
+
+        .transparency-note {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Créditos Section Style */
+        .credits-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .credit-item h4 {
+            color: #2dd4bf; /* Teal color matching the image icons */
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin: 15px 0 8px;
+            letter-spacing: 1px;
+        }
+
+        .credit-item p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .credit-icon {
+            color: #2dd4bf;
+            font-size: 1.8rem;
+        }
+
+        .credit-divider {
+            width: 40px;
+            height: 3px;
+            background: #2dd4bf;
+            margin: 10px auto 25px;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .header-main-title { font-size: 2.5rem; }
+            .section-block { padding: 50px 25px; margin: 20px; }
+            .vibrant-header { padding: 50px 15px; }
+            .credits-container { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        }
+
+        @media (max-width: 480px) {
+            .credits-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="vibrant-header">
+        <div class="logo-box">
+            <img src="https://i.imgur.com/0ZdZvM4.jpg" alt="Logos Institucionais" class="h-16 md:h-20 rounded-lg">
+        </div>
+        
+        <h1 class="header-main-title">Perspectivas de Cuidado e Equidade</h1>
+        <div class="header-subtitle">AULA: Sexualidade e Formação em Saúde</div>
+
+        <nav class="header-nav">
+            <a href="#introducao" class="nav-btn"><i class="fas fa-info-circle"></i> Início</a>
+            <a href="#video" class="nav-btn"><i class="fas fa-play"></i> Vídeo</a>
+            <a href="#mapa" class="nav-btn"><i class="fas fa-project-diagram"></i> Mapa</a>
+            <a href="#infografico" class="nav-btn"><i class="fas fa-chart-bar"></i> Dados</a>
+            <a href="#podcast" class="nav-btn"><i class="fas fa-microphone"></i> Podcast</a>
+            <a href="#teste" class="nav-btn"><i class="fas fa-check-square"></i> Teste</a>
+            <a href="#referencias" class="nav-btn"><i class="fas fa-book"></i> Referências</a>
+        </nav>
+    </header>
+
+    <section id="introducao" class="section-block">
+        <div class="icon-box"><i class="fas fa-hand-sparkles"></i></div>
+        <h1 class="block-title">Introdução</h1>
+        
+        <div class="mb-12 rounded-[40px] overflow-hidden border border-white/10 shadow-2xl">
+            <img src="https://i.imgur.com/XEAhFYa.jpg" alt="Capa da Aula Sexualidade e Formação em Saúde" class="w-full h-auto">
+        </div>
+
+        <div class="text-center intro-text">
+            <p>Sejam todos bem-vindos a esta aula sobre sexualidade humana, uma dimensão fundamental que integra aspectos físicos, psíquicos e sociais. Exploraremos conceitos de orientação sexual e identidade de gênero, analisando dados de violência e políticas públicas nacionais para a população LGBTQIAPN+. O foco central será refletir sobre como essa temática atravessa a formação de profissionais da saúde, visando garantir equidade e um cuidado livre de preconceitos.</p>
+        </div>
+    </section>
+
+    <section id="video" class="section-block">
+        <div class="icon-box"><i class="fas fa-video"></i></div>
+        <h2 class="block-title">Videoaula</h2>
+        
+        <a href="https://www.youtube.com/watch?v=qmyrF6j48ic" target="_blank" class="video-thumbnail-container block">
+            <img src="https://img.youtube.com/vi/qmyrF6j48ic/maxresdefault.jpg" alt="Capa da Videoaula">
+            <div class="play-overlay">
+                <i class="fas fa-play-circle play-button-icon"></i>
+            </div>
+        </a>
+        <p class="text-center mt-6 text-slate-400">Clique na imagem acima para reproduzir o vídeo no YouTube.</p>
+    </section>
+
+    <section id="mapa" class="section-block">
+        <div class="icon-box"><i class="fas fa-project-diagram"></i></div>
+        <h2 class="block-title">Mapa Mental</h2>
+        <div class="mindmap-container">
+            <img src="https://i.imgur.com/qf5fBgl.png" alt="Mapa Mental da Sexualidade">
+        </div>
+    </section>
+
+    <section id="infografico" class="section-block">
+        <div class="icon-box"><i class="fas fa-chart-bar"></i></div>
+        <h2 class="block-title">Infográfico de Dados</h2>
+        <div class="infographic-box">
+            <img src="https://i.imgur.com/kU7RirA.jpg" alt="Infográfico Realidade Violência">
+        </div>
+        <p class="text-center mt-8 text-slate-400 italic font-medium">Análise estatística e territorial da realidade da violência no Brasil.</p>
+    </section>
+
+    <section id="podcast" class="section-block text-center">
+        <div class="icon-box"><i class="fas fa-microphone-alt"></i></div>
+        <h2 class="block-title">Podcast</h2>
+        <p class="intro-text mb-12">Coloque seus fones e ouça agora o debate sobre o tema.</p>
+        <a href="https://drive.google.com/file/d/1oiJumdY2XXPCS9owEoI3nDNfGgrTgjrS/view?usp=sharing" target="_blank" class="btn-vibrant">
+            <i class="fas fa-headphones"></i> Abrir Media Player
+        </a>
+    </section>
+
+    <section id="teste" class="section-block text-center mb-12">
+        <div class="icon-box"><i class="fas fa-check-double"></i></div>
+        <h2 class="block-title">Avaliação Final</h2>
+        <p class="intro-text mb-12">Valide seus conhecimentos para emitir sua certificação.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScfWnjDIXGny_aNfHftEs4ZT7BiHZ1tkIxBnKKaqy1GicxjTQ/viewform?usp=sharing&ouid=113306965788136232745" target="_blank" class="btn-vibrant">
+            <i class="fas fa-paper-plane"></i> Iniciar Avaliação
+        </a>
+    </section>
+
+    <section id="referencias" class="section-block">
+        <div class="icon-box"><i class="fas fa-book"></i></div>
+        <h2 class="block-title">Referências</h2>
+        <ul class="references-list">
+            <li>Dossiê: assassinatos e violências contra travestis e transexuais brasileiras em 2025. Associação Nacional de Travestis e Transexuais, 2026. Disponível em: <a href="https://antrabrasil.org/wp-content/uploads/2026/01/dossie-antra-2026.pdf" target="_blank">https://antrabrasil.org/wp-content/uploads/2026/01/dossie-antra-2026.pdf</a>. Acesso em 18/03/2026.</li>
+            <li>POLÍTICA NACIONAL DE SAÚDE INTEGRAL DE LÉSBICAS, GAYS, BISSEXUAIS, TRAVESTIS E TRANSEXUAIS. Ministério da Saúde, 2013. Disponível em: <a href="https://bvsms.saude.gov.br/bvs/publicacoes/politica_nacional_saude_lesbicas_gays.pdf" target="_blank">https://bvsms.saude.gov.br/bvs/publicacoes/politica_nacional_saude_lesbicas_gays.pdf</a>. Acesso em 18/03/2026.</li>
+            <li>Plano Nacional de Promoção da Cidadania e Direitos Humanos de Lésbicas, Gays, Bissexuais, Travestis e Transexuais. (Presidência da República Secretaria Especial dos Direitos Humanos – SEDH, 2009. Disponível em: <a href="https://bibliotecadigital.gestao.gov.br/bitstream/123456789/1006/1/planolgbt.pdf" target="_blank">https://bibliotecadigital.gestao.gov.br/bitstream/123456789/1006/1/planolgbt.pdf</a>. Acesso em 18/03/2026.</li>
+            <li>DECRETO Nº 8.727, DE 28 DE ABRIL DE 2016. Presidência da República, Secretaria-Geral, Subchefia para Assuntos Jurídicos. Disponível em: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8727.htm" target="_blank">https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8727.htm</a>. Acesso em 19/03/2026.</li>
+            <li>PORTARIA Nº 2.803, DE 19 DE NOVEMBRO DE 2013. Ministério da Saúde, 2013. Disponível em: <a href="https://bvsms.saude.gov.br/bvs/saudelegis/gm/2013/prt2803_19_11_2013.html" target="_blank">https://bvsms.saude.gov.br/bvs/saudelegis/gm/2013/prt2803_19_11_2013.html</a>. Acesso em 19/03/2026.</li>
+            <li>OBSERVATÓRIO DE MORTES VIOLENTAS DE LGBT+ NO BRASIL, 2025. Grupo Gay da Bahia, 2026. Disponível em: <a href="https://grupogaydabahia.com.br/257-mortes-violentas-237homicidios-e-20-suicidios/#:~:text=O%20Grupo%20Gay%20da%20Bahia,estrutural%20de%20ódio%20e%20sangue" target="_blank">https://grupogaydabahia.com.br/257-mortes-violentas-237homicidios-e-20-suicidios/</a>. Acesso em 19/03/2026.</li>
+            <li>Pesquisa Nacional de Saúde 2019 Orientação sexual autoidentificada da população adulta. 2022. IBGE. Disponível em: <a href="https://svs.aids.gov.br/daent/cgdnt/pns/materiais-tecnicos/PNS-2019-orientacao-sexual.pdf" target="_blank">https://svs.aids.gov.br/daent/cgdnt/pns/materiais-tecnicos/PNS-2019-orientacao-sexual.pdf</a>. Acesso em 19/03/2026.</li>
+            <li>World Health Organization. Sexual health [Internet]. Genebra: WHO; 2017 [acesso em 24 set. 2017]. Disponível em: <a href="http://www.who.int/topics/sexual_health/en/" target="_blank">http://www.who.int/topics/sexual_health/en/</a></li>
+            <li>CAMARGO, Shelley Arruda Pinhal de; SAMPAIO NETO, Luiz Ferraz de. Sexualidade e gênero. Revista da Faculdade de Ciências Médicas de Sorocaba, Sorocaba, v. 19, n. 4, p. 165–166, 2017. DOI: 10.23925/1984-4840.2017v19i4a1.</li>
+            <li>FERREIRA, Guilherme Gomes; AGUINSKY, Beatriz Gershenson. Movimentos sociais de sexualidade e gênero: análise do acesso às políticas públicas. Revista Katálysis, Florianópolis, v. 16, n. 2, p. 223–232, jul./dez. 2013.</li>
+            <li>MEDRADO, Andreone Teles. O nojo e a sexualidade humana: orientação sexual, identidade de gênero e sociossexualidade. 2024. Tese (Doutorado em Psicologia Experimental) – Instituto de Psicologia, Universidade de São Paulo, São Paulo, 2024.</li>
+            <li>CONSELHO FEDERAL DE SERVIÇO SOCIAL (CFESS). Transfobia. Brasília, DF: CFESS, 2016. (Série Assistente Social no combate ao preconceito, caderno 4).</li>
+        </ul>
+        <div class="transparency-note">
+            Nota de Transparência: Este material contou com o suporte da IA Gemini para estruturação de design.
+        </div>
+    </section>
+
+    <section id="creditos" class="section-block">
+        <h2 class="text-3xl font-black text-center text-teal-400 uppercase tracking-widest mb-2">Créditos</h2>
+        <div class="credit-divider"></div>
+        
+        <div class="credits-container">
+            <div class="credit-item">
+                <i class="fas fa-user-edit credit-icon"></i>
+                <h4>Organização</h4>
+                <p>Eduarda Padilha da Costa</p>
+            </div>
+            
+            <div class="credit-item">
+                <i class="fas fa-university credit-icon"></i>
+                <h4>Curso</h4>
+                <p>Ciências Econômicas / UDESC</p>
+            </div>
+            
+            <div class="credit-item">
+                <i class="fas fa-star credit-icon"></i>
+                <h4>Realização</h4>
+                <p>Grupo PET 1</p>
+            </div>
+            
+            <div class="credit-item">
+                <i class="fas fa-handshake credit-icon"></i>
+                <h4>Parceria</h4>
+                <p>UFSC, UDESC e Prefeitura Municipal de Florianópolis/SC</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center pb-24 opacity-30">
+        <p class="font-bold text-white uppercase tracking-[0.5em] text-[10px]">SMS Florianópolis • ESP Floripa • PET Equidade</p>
+    </footer>
+
+</body>
+</html>
